@@ -511,6 +511,44 @@ a { color: inherit; }
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- About page ---------- */
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 400px);
+  align-items: center;
+  margin: 32px 0 0;
+}
+/* full-width sage band behind the card, shorter than the photo */
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 56px 0;
+  background: var(--sage);
+  box-shadow: 0 0 0 100vmax var(--sage);
+  clip-path: inset(0 -100vmax);
+  z-index: -1;
+}
+.about-card {
+  background: var(--paper);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
+  margin-left: clamp(0px, 6vw, 80px);
+}
+.about-card .display { font-size: clamp(40px, 5.5vw, 68px); }
+.about-card .label { margin: 14px 0 0; color: var(--cocoa); }
+.about-card__blurb { font-size: 18px; margin: 16px 0 0; max-width: 30em; }
+.about-hero .frame { aspect-ratio: 4 / 5; }
+.about-hero .frame img { object-position: 50% 35%; }
+
+.about-body { max-width: 38em; margin: 0 auto; padding: 48px 0 0; }
+.about-body p { margin: 0; }
+.about-body p + p { margin-top: 18px; }
+.about-body p + .about-body__signoff { margin-top: 4px; }
+.about-body + .btn-row { margin: 32px 0 64px; justify-content: center; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
@@ -520,6 +558,10 @@ a { color: inherit; }
 
 @media (max-width: 760px) {
   .hero, .feature, .recipe-hero { grid-template-columns: 1fr; }
+  .about-hero { grid-template-columns: 1fr; padding: 24px 0; }
+  .about-hero::before { inset: 0; }
+  .about-hero .frame { order: -1; width: 100%; max-width: 320px; margin: 0 auto; }
+  .about-card { margin: -32px 0 0; border-radius: var(--radius-lg); position: relative; }
   .hero { padding-top: 32px; }
   .hero .frame { order: -1; aspect-ratio: 4 / 3; }
   .recipe-hero .frame { aspect-ratio: 4 / 3; }
