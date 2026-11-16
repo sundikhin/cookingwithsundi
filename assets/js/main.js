@@ -11,6 +11,7 @@ const RECIPES = [
   "recipes/the-perfect-sandwich/",
   "recipes/ohn-no-kaukswe/",
   "recipes/baseball-soup/",
+  "recipes/steak-salad/",
 ];
 
 // Pages set data-root to the relative path back to the site root ("" or "../" etc.)
